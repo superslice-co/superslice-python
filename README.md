@@ -2,7 +2,7 @@
 
 The official Python library for the Superslice API: slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines and get print time, filament use and a price back.
 
-Python 3.9 or newer. The only dependency is `httpx`.
+Python 3.10 or newer. The only dependency is `httpx`.
 
 ## Install
 

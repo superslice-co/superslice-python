@@ -8,13 +8,12 @@ version = "0.1.0"
 description = "Official Python library for the Superslice API"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["httpx>=0.24,<1"]
 keywords = ["superslice", "3d-printing", "slicer", "api-client", "sdk"]
 classifiers = [
   "Typing :: Typed",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
