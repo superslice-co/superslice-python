@@ -29,7 +29,7 @@ def resolve_key(api_key: Optional[str]) -> str:
 
 
 def read_file(file: FileInput, filename: Optional[str]) -> Tuple[str, bytes]:
-    # ponytail: the whole file is read into memory (95 MB cap) so a retry can resend it.
+    # The whole file is read into memory (the API caps uploads at 95 MB) so a retry can resend it.
     if isinstance(file, (str, os.PathLike)):
         path = os.fspath(file)
         with open(path, "rb") as f:
