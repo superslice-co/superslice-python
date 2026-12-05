@@ -23,10 +23,8 @@ Python 3.10 or newer. The only dependency is `httpx`.
 
 ## Install
 
-The package is not yet published to PyPI. Until it is, install from GitHub:
-
 ```sh
-pip install "git+https://github.com/superslice-co/superslice-python.git"
+pip install superslice
 ```
 
 ## Quickstart
