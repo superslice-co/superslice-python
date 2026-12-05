@@ -9,7 +9,7 @@ import httpx
 
 from .errors import SupersliceError, error_for
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 DEFAULT_BASE_URL = "https://api.superslice.co"
 USER_AGENT = f"superslice-python/{__version__}"
 
