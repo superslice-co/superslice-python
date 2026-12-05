@@ -54,6 +54,10 @@ class PlanLimitError(SupersliceError):
     """402"""
 
 
+class RetiredError(SupersliceError):
+    """410: the slicer version named, or every version the organisation picked, has retired. Pick a newer version."""
+
+
 class ServerError(SupersliceError):
     """5xx"""
 
@@ -77,6 +81,7 @@ _BY_STATUS = {
     403: PermissionError,
     404: NotFoundError,
     409: ConflictError,
+    410: RetiredError,
     413: InvalidRequestError,
     429: RateLimitError,
 }

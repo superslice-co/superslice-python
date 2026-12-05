@@ -125,6 +125,7 @@ Every error extends `SupersliceError` and carries `status`, `code`, `title`, `er
 | `RateLimitError` | 429 |
 | `InvalidRequestError` | 400, 413 |
 | `PlanLimitError` | 402 |
+| `RetiredError` | 410: the slicer version is retired |
 | `ServerError` | 5xx |
 | `APIConnectionError` | no response |
 | `APITimeoutError` | request timeout, or `slices.wait` ran out of time |
