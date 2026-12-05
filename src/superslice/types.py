@@ -230,11 +230,23 @@ class PutPricingRequest(TypedDict):
     lines: List[PricingLine]
 
 
+class SlicerVersion(TypedDict):
+    app_version: str
+    presets: str  # "latest", or the preset version this app version stays on
+    engine_release: Optional[str]  # the release it resolves to now
+
+
+class SlicerVersionInput(TypedDict, total=False):
+    app_version: str  # required
+    presets: str  # "latest" (default) or a preset version
+
+
 class SlicerSetting(TypedDict):
     slicer: Slicer
     mode: Literal["off", "latest", "pick"]
     engine_releases: List[str]
     default_engine_release: Optional[str]
+    versions: List[SlicerVersion]
 
 
 class SlicerList(TypedDict):
@@ -250,10 +262,12 @@ class Engine(TypedDict):
     slicer: Slicer
     version: str
     profiles: str
-    status: Literal["active", "deprecated"]
+    status: Literal["active", "deprecated", "retired"]
     supports: EngineSupports
     released_at: Optional[str]
+    app_released_at: Optional[str]  # releases sort by it, newest first
     retires_at: Optional[str]
+    notes: Optional[str]  # the vendor's change notes
 
 
 class EngineList(TypedDict):

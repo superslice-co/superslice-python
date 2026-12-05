@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import time
-from typing import Any, AsyncIterator, Dict, List, Mapping, Optional
+from typing import Any, AsyncIterator, Dict, List, Literal, Mapping, Optional
 
 import httpx
 
@@ -79,8 +79,9 @@ class Models(_Resource):
 
 
 class Engines(_Resource):
-    async def list(self) -> t.EngineList:
-        return await self._c._send(Request("GET", "/v1/engines"))  # type: ignore[no-any-return]
+    async def list(self, *, status: Optional[Literal["all"]] = None) -> t.EngineList:
+        """status="all" also returns retired releases."""
+        return await self._c._send(Request("GET", "/v1/engines", query={"status": status}))  # type: ignore[no-any-return]
 
     async def printers(self, release: str) -> t.PrinterList:
         return await self._c._send(Request("GET", f"/v1/engines/{seg(release)}/printers"))  # type: ignore[no-any-return]
@@ -130,10 +131,13 @@ class Slicers(_Resource):
     async def list(self) -> t.SlicerList:
         return await self._c._send(Request("GET", "/v1/slicers"))  # type: ignore[no-any-return]
 
-    async def update(self, slicer: str, *, mode: str, engine_releases: Optional[List[str]] = None) -> t.SlicerSetting:
+    async def update(
+        self, slicer: str, *, mode: str, versions: Optional[List[t.SlicerVersionInput]] = None
+    ) -> t.SlicerSetting:
+        """mode="pick" takes versions, e.g. [{"app_version": "02.09.01.70", "presets": "latest"}]."""
         body: Dict[str, Any] = {"mode": mode}
-        if engine_releases is not None:
-            body["engine_releases"] = engine_releases
+        if versions is not None:
+            body["versions"] = versions
         return await self._c._send(Request("PUT", f"/v1/slicers/{seg(slicer)}", json_body=body))  # type: ignore[no-any-return]
 
 

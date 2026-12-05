@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import time
-from typing import Any, Dict, List, Iterator, Mapping, Optional
+from typing import Any, Dict, List, Iterator, Literal, Mapping, Optional
 
 import httpx
 
@@ -77,8 +77,9 @@ class Models(_Resource):
 
 
 class Engines(_Resource):
-    def list(self) -> t.EngineList:
-        return self._c._send(Request("GET", "/v1/engines"))  # type: ignore[no-any-return]
+    def list(self, *, status: Optional[Literal["all"]] = None) -> t.EngineList:
+        """status="all" also returns retired releases."""
+        return self._c._send(Request("GET", "/v1/engines", query={"status": status}))  # type: ignore[no-any-return]
 
     def printers(self, release: str) -> t.PrinterList:
         return self._c._send(Request("GET", f"/v1/engines/{seg(release)}/printers"))  # type: ignore[no-any-return]
@@ -128,10 +129,13 @@ class Slicers(_Resource):
     def list(self) -> t.SlicerList:
         return self._c._send(Request("GET", "/v1/slicers"))  # type: ignore[no-any-return]
 
-    def update(self, slicer: str, *, mode: str, engine_releases: Optional[List[str]] = None) -> t.SlicerSetting:
+    def update(
+        self, slicer: str, *, mode: str, versions: Optional[List[t.SlicerVersionInput]] = None
+    ) -> t.SlicerSetting:
+        """mode="pick" takes versions, e.g. [{"app_version": "02.09.01.70", "presets": "latest"}]."""
         body: Dict[str, Any] = {"mode": mode}
-        if engine_releases is not None:
-            body["engine_releases"] = engine_releases
+        if versions is not None:
+            body["versions"] = versions
         return self._c._send(Request("PUT", f"/v1/slicers/{seg(slicer)}", json_body=body))  # type: ignore[no-any-return]
 
 

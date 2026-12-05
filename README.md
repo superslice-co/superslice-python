@@ -89,6 +89,17 @@ client.engines.filaments(release, name)
 client.engines.plate_types(release, name)
 ```
 
+`client.engines.list(status="all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
+
+To pin app versions, pick them and say how each tracks presets:
+
+```python
+client.slicers.update("bambu-studio", mode="pick", versions=[
+    {"app_version": "02.09.01.70", "presets": "latest"},
+    {"app_version": "02.08.00.67", "presets": "02.08.00.60"},
+])
+```
+
 Releases contain `@` and `+`. The library percent-encodes them for you.
 
 ## Idempotency

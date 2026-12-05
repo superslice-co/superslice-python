@@ -75,6 +75,20 @@ def test_key_from_env_and_headers(monkeypatch):
     assert seen["user-agent"] == f"superslice-python/{superslice.__version__}"
 
 
+def test_engines_list_status_all():
+    seen = []
+
+    def h(req):
+        seen.append(str(req.url))
+        return httpx.Response(200, json={"data": []})
+
+    c = Superslice(api_key="sk_x", http_client=httpx.Client(transport=httpx.MockTransport(h)))
+    c.engines.list(status="all")
+    c.engines.list()
+    assert seen[0].endswith("/v1/engines?status=all")
+    assert seen[1].endswith("/v1/engines")
+
+
 def test_release_is_url_encoded():
     seen = []
 
@@ -316,7 +330,7 @@ def test_other_resources_routes():
     c.pricing.set({"enabled": True, "currency": "USD", "minimum": "1", "lines": []})
     c.pricing.delete()
     c.slicers.list()
-    c.slicers.update("bambu-studio", mode="pick", engine_releases=["r1"])
+    c.slicers.update("bambu-studio", mode="pick", versions=[{"app_version": "02.09.01.70", "presets": "latest"}])
     assert [(m, p) for m, p, _ in seen] == [
         ("GET", "/v1/models/mdl_1"),
         ("DELETE", "/v1/models/mdl_1"),
@@ -328,7 +342,7 @@ def test_other_resources_routes():
         ("PUT", "/v1/slicers/bambu-studio"),
     ]
     assert json.loads(seen[2][2]) == {"name": "New"}
-    assert json.loads(seen[7][2]) == {"mode": "pick", "engine_releases": ["r1"]}
+    assert json.loads(seen[7][2]) == {"mode": "pick", "versions": [{"app_version": "02.09.01.70", "presets": "latest"}]}
 
 
 def test_unknown_response_fields_kept():
