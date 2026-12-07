@@ -196,12 +196,20 @@ class PresetList(TypedDict):
 
 
 class PricingVariation(TypedDict, total=False):
-    kind: Literal["filament", "machine"]
+    """A different amount for a line when a slice matches it. The first matching variation wins.
+
+    Preset kinds (filament, machine, process) use slicer and preset or preset_id. "supports" uses value "on" or "off".
+    "setting" uses slicer, key (such as sparse_infill_density) and value. "metadata" uses key and value.
+    """
+
+    kind: Literal["filament", "machine", "process", "supports", "setting", "metadata"]
     slicer: Slicer
     amount: str
     preset: str
     preset_id: Optional[str]
     preset_status: Optional[PresetStatus]
+    key: str
+    value: str
 
 
 class PricingLine(TypedDict):

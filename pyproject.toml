@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "superslice"
-version = "1.1.1"
+version = "1.1.2"
 description = "Official Python library for the Superslice API"
 readme = "README.md"
 license = "MIT"
