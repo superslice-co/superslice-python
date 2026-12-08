@@ -89,9 +89,9 @@ client.engines.filaments(release, name)
 client.engines.plate_types(release, name)
 ```
 
-`client.engines.list(status="all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
+`client.engines.list(status="all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare slicer version such as `"02.09.02.62"`.
 
-To pin app versions, pick them and say how each tracks presets:
+To choose slicer versions, list them and give each a preset version, or `latest` to follow new ones:
 
 ```python
 client.slicers.update("bambu-studio", mode="pick", versions=[
@@ -104,13 +104,13 @@ Releases contain `@` and `+`. The library percent-encodes them for you.
 
 ## Idempotency
 
-Pass a key and a repeated call returns the same slice instead of slicing again:
+Pass an idempotency key and a repeated call returns the same slice instead of slicing again:
 
 ```python
 client.slices.create(params, file="cube.stl", idempotency_key="order-1042")
 ```
 
-The same key with a different body raises `ConflictError` with code `idempotency_conflict`.
+The same idempotency key with a different body raises `ConflictError` with code `idempotency_conflict`.
 
 ## Errors
 
@@ -134,7 +134,7 @@ Every error extends `SupersliceError` and carries `status`, `code`, `title`, `er
 from superslice import InvalidRequestError, NotFoundError
 
 try:
-    client.slices.get("slc_missing")
+    client.slices.get("job_missing")
 except NotFoundError as e:
     print(e.status, e.code)
 except InvalidRequestError as e:
@@ -151,7 +151,9 @@ On 429 the library waits `Retry-After` seconds (1 s if the header is missing). O
 
 `POST /v1/slices` is retried only when you pass an `idempotency_key`, because a blind retry could slice twice. `POST /v1/presets` is never retried. GET, PUT, PATCH and DELETE retry freely.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `Webhooks`.
 
 Verify the `Superslice-Signature` header against the raw request body, before parsing JSON:
 
