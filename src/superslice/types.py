@@ -53,6 +53,8 @@ class SliceParams(_SliceParamsRequired, total=False):
     engine_release: str
     model_settings: Literal["preset", "model", "both"]
     plate_type: str
+    scale: float  # The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print.
+    orient: bool  # Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only.
     supports: Supports
     overrides: Dict[str, str]
     callback_url: str
@@ -156,6 +158,8 @@ class Slice(TypedDict):
     engine: SliceEngine
     preset: SlicePreset
     overrides: Dict[str, str]
+    scale: Optional[float]  # None when sliced as uploaded
+    orient: bool
     result: Optional[SliceResult]
     error: Optional[CodedError]
     price: Optional[Price]
