@@ -107,10 +107,10 @@ Releases contain `@` and `+`. The library percent-encodes them for you.
 Pass an idempotency key and a repeated call returns the same slice instead of slicing again:
 
 ```python
-client.slices.create(params, file="cube.stl", idempotency_key="order-1042")
+client.slices.create(params, file="cube.stl", idempotency_key="order-1042-line-1")
 ```
 
-The same idempotency key with a different body raises `ConflictError` with code `idempotency_conflict`.
+Use one key per quote request, such as the order id plus the line item id, or a UUID you save with the line. A second file in the same order, or a shopper who changes the file or settings, needs a new key. The same key with a different file or settings raises `ConflictError` with code `idempotency_conflict`.
 
 ## Errors
 
