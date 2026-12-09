@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional, TypedDict, Union
 
-Slicer = Literal["bambu-studio", "creality-print", "elegoo-slicer", "prusa-slicer"]
+Slicer = Literal["bambu-studio", "creality-print", "elegoo-slicer", "orca-slicer", "prusa-slicer"]
 SliceStatus = Literal["awaiting_model", "queued", "processing", "succeeded", "failed"]
 PresetStatus = Literal["validating", "ready", "failed"]
 Basis = Literal["gram", "hour", "order", "percent"]
@@ -54,7 +54,7 @@ class SliceParams(_SliceParamsRequired, total=False):
     model_settings: Literal["preset", "model", "both"]
     plate_type: str
     scale: float  # The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print.
-    orient: bool  # Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only.
+    orient: bool  # Let the slicer turn the model to print best. bambu-studio, elegoo-slicer and orca-slicer only.
     supports: Supports
     overrides: Dict[str, str]
     callback_url: str
@@ -288,6 +288,7 @@ class EngineList(TypedDict):
 
 class Printer(TypedDict):
     name: str
+    vendor: str
     printer_model: Optional[str]
     plate_types: Optional[List[str]]
     default_process: Optional[str]
